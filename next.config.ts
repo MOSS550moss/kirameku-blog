@@ -4,14 +4,16 @@ const nextConfig: NextConfig = {
   compress: true,
 
   async rewrites() {
+    // API 代理目标：本地开发用 127.0.0.1:8000；线上部署通过环境变量 API_PROXY_URL 指向公网后端
+    const apiTarget = process.env.API_PROXY_URL || "http://127.0.0.1:8000";
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8000/api/:path*",
+        destination: `${apiTarget}/api/:path*`,
       },
       {
         source: "/uploads/:path*",
-        destination: "http://127.0.0.1:8000/uploads/:path*",
+        destination: `${apiTarget}/uploads/:path*`,
       },
       {
         source: "/reader3/:path*",
